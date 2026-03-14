@@ -69,8 +69,9 @@ def home():
 def explain(user_text: str = Form(...)):
     try:
         api_key = os.getenv("OPENAI_API_KEY")
+        print("DEBUG api key found:", bool(api_key))
         if not api_key:
-            raise ValueError("OPENAI_API_KEY is not set in this terminal session.")
+            raise ValueError("OPENAI_API_KEY is not set in the environment.")
 
         client = OpenAI(api_key=api_key)
 
